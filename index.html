@@ -25,7 +25,9 @@
     .big-number { font-size:150px; font-weight:900; color:#e6bf69; letter-spacing:-8px; }
     .pill { display:inline-block; border:2px solid #d8b66c; border-radius:100px; padding:20px 34px; color:#f0d99f; font-size:30px; font-weight:800; }
     .footer { position:absolute; bottom:82px; left:84px; right:84px; display:flex; justify-content:space-between; color:#8da1b1; font-size:25px; letter-spacing:2px; }
-    .accent { color:#e6bf69; }
+    .accent { color:#e6bf69; }\n    .caption-wrap { position:absolute; left:84px; right:84px; bottom:220px; display:flex; justify-content:center; pointer-events:none; z-index:5; }
+    .caption { max-width:900px; padding:22px 34px; border:1px solid rgba(230,191,105,.65); border-radius:22px; background:rgba(5,13,22,.88); color:#fff8e8; font-size:39px; line-height:1.2; font-weight:850; text-align:center; letter-spacing:-.5px; opacity:0; transform:translateY(18px); box-shadow:0 12px 40px rgba(0,0,0,.25); }
+    .caption .accent { color:#e6bf69; }
   </style>
 </head>
 <body>
@@ -87,7 +89,17 @@
       <div class="pill">FOLLOW FOR MORE</div>
     </section>
 
-    <div class="footer"><span>FINANCIAL EDUCATION</span><span>LEARN • THINK • BUILD</span></div>
+
+    <div class="caption-wrap" aria-label="Narration captions">
+      <div id="c1" class="caption">Wealth is not only about <span class="accent">how much you earn</span>.</div>
+      <div id="c2" class="caption">Two people. Same income. <span class="accent">Different decisions.</span></div>
+      <div id="c3" class="caption">Some purchases bring costs that keep coming.</div>
+      <div id="c4" class="caption">Some assets may produce income or grow over time.</div>
+      <div id="c5" class="caption">An asset can put your money <span class="accent">to work</span>.</div>
+      <div id="c6" class="caption">But every investment carries <span class="accent">risk</span>.</div>
+      <div id="c7" class="caption">Spend with purpose. <span class="accent">Build patiently.</span></div>
+    </div>
+\n    <div class="footer"><span>FINANCIAL EDUCATION</span><span>LEARN • THINK • BUILD</span></div>
     <audio id="narration-audio" data-start="0" data-duration="45" data-track-index="10" src="assets/narration.wav"></audio>
   </div>
   <script>
@@ -105,6 +117,15 @@
         opacity: 0, y: 22, duration: 0.45, stagger: 0.10, ease: "power2.out"
       }, start + 0.10);
       if (start + duration < 45) tl.to(el, { opacity: 0, duration: 0.3 }, start + duration - 0.3);
+    });
+    const captionTimings = [
+      ["#c1", 0.8, 5.0], ["#c2", 6.8, 5.8], ["#c3", 13.8, 5.8],
+      ["#c4", 20.8, 5.8], ["#c5", 27.6, 4.8], ["#c6", 33.8, 5.8], ["#c7", 40.5, 4.2]
+    ];
+    captionTimings.forEach(([selector, start, duration]) => {
+      tl.set(selector, { opacity: 0, y: 18 }, start);
+      tl.to(selector, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, start);
+      tl.to(selector, { opacity: 0, y: -10, duration: 0.22 }, start + duration - 0.22);
     });
     tl.set({}, {}, 45);
     window.__timelines["main"] = tl;
