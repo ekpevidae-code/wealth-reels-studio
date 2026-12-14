@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "content/**"
+      - "README.md"
       - ".github/workflows/render.yml"
 
 permissions:
