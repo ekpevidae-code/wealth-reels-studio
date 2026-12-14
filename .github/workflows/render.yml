@@ -44,16 +44,22 @@ jobs:
       - name: Render MP4
         run: npx --yes hyperframes render --output renders/wealth-reel-assets.mp4 --fps 30 --quality standard
 
+      - name: Create original ambient music and mix final Reel
+        run: |
+          ffmpeg -y -f lavfi -i "aevalsrc=0.035*sin(2*PI*110*t)+0.025*sin(2*PI*164.81*t)+0.020*sin(2*PI*220*t)+0.015*sin(2*PI*261.63*t):s=48000:d=45" -af "afade=t=in:st=0:d=2,afade=t=out:st=42:d=3,volume=0.8" assets/original-music.wav
+          ffmpeg -y -i renders/wealth-reel-assets.mp4 -i assets/original-music.wav -filter_complex "[0:a]volume=1.0[narration];[1:a]volume=0.7[music];[narration][music]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]" -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest renders/wealth-reel-final.mp4
+
       - name: Verify video output
         run: |
-          test -s renders/wealth-reel-assets.mp4
-          ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 renders/wealth-reel-assets.mp4 | grep -qx '1080x1920'
-          ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 renders/wealth-reel-assets.mp4 | grep -qx 'audio'
+          test -s renders/wealth-reel-final.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 renders/wealth-reel-final.mp4 | grep -qx '1080x1920'
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 renders/wealth-reel-final.mp4 | grep -qx 'audio'
+          ffprobe -v error -show_entries format=duration -of csv=p=0 renders/wealth-reel-final.mp4 | awk '{ if ($1 < 44.5 || $1 > 45.5) exit 1 }'
 
       - name: Upload finished Reel
         uses: actions/upload-artifact@v4
         with:
           name: wealth-reel-assets-mp4
-          path: renders/wealth-reel-assets.mp4
+          path: renders/wealth-reel-final.mp4
           if-no-files-found: error
           retention-days: 14
