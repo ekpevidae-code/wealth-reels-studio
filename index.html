@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Why Wealth Builders Buy Assets</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #08131f; }
+    body { font-family: Inter, Arial, sans-serif; color: #f7f4ec; }
+    #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(circle at 50% 35%, #183047 0, #0b1927 45%, #07111c 100%); }
+    .glow { position:absolute; width:720px; height:720px; border-radius:50%; background:#d8a94b; opacity:.09; filter:blur(100px); left:180px; top:430px; }
+    .brand { position:absolute; top:88px; left:84px; font-size:30px; letter-spacing:5px; color:#d8b66c; font-weight:800; }
+    .eyebrow { color:#d8b66c; font-size:27px; font-weight:800; letter-spacing:4px; text-transform:uppercase; }
+    .headline { font-size:83px; line-height:1.08; font-weight:900; letter-spacing:-3px; max-width:900px; }
+    .bodycopy { font-size:43px; line-height:1.35; color:#d8e1e8; max-width:850px; }
+    .scene { position:absolute; inset:0; padding:230px 84px 170px; display:flex; flex-direction:column; justify-content:center; gap:44px; opacity:0; }
+    .scene .headline, .scene .eyebrow, .scene .bodycopy, .scene .visual { position:relative; }
+    .visual { height:440px; display:flex; align-items:center; justify-content:center; gap:40px; }
+    .person { width:300px; height:300px; border-radius:42px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; background:#172c3e; border:2px solid #35516a; font-size:33px; font-weight:800; text-align:center; }
+    .emoji { font-size:112px; line-height:1; }
+    .asset-card { width:650px; padding:42px; border-radius:34px; background:#142b3c; border:2px solid #d8b66c; display:flex; align-items:center; gap:34px; font-size:40px; font-weight:800; }
+    .asset-icon { font-size:100px; }
+    .big-number { font-size:150px; font-weight:900; color:#e6bf69; letter-spacing:-8px; }
+    .pill { display:inline-block; border:2px solid #d8b66c; border-radius:100px; padding:20px 34px; color:#f0d99f; font-size:30px; font-weight:800; }
+    .footer { position:absolute; bottom:82px; left:84px; right:84px; display:flex; justify-content:space-between; color:#8da1b1; font-size:25px; letter-spacing:2px; }
+    .accent { color:#e6bf69; }
+  </style>
+</head>
+<body>
+  <div id="main" data-composition-id="main" data-start="0" data-width="1080" data-height="1920">
+    <div class="glow"></div>
+    <div class="brand">MONEY, MADE CLEAR</div>
+
+    <section id="s1" class="scene" data-start="0" data-duration="6" data-track-index="0">
+      <div class="eyebrow">A simple money lesson</div>
+      <div class="headline">Why do some people build <span class="accent">wealth</span>?</div>
+      <div class="bodycopy">It is not only about how much money they earn. It is also about what they do with it.</div>
+      <div class="pill">45-SECOND EXPLAINER</div>
+    </section>
+
+    <section id="s2" class="scene" data-start="6" data-duration="7" data-track-index="0">
+      <div class="eyebrow">Imagine two people</div>
+      <div class="headline">Same income.<br>Different decisions.</div>
+      <div class="visual">
+        <div class="person"><div class="emoji">🚘</div>Person A</div>
+        <div class="person"><div class="emoji">📈</div>Person B</div>
+      </div>
+      <div class="bodycopy">Both earn the same amount. But they use their money differently.</div>
+    </section>
+
+    <section id="s3" class="scene" data-start="13" data-duration="7" data-track-index="0">
+      <div class="eyebrow">Choice one</div>
+      <div class="headline">Spend it all on things that <span class="accent">cost</span>.</div>
+      <div class="visual"><div class="big-number">$$$</div></div>
+      <div class="bodycopy">A new car may feel rewarding, but it can bring fuel, insurance, repairs and other costs.</div>
+    </section>
+
+    <section id="s4" class="scene" data-start="20" data-duration="7" data-track-index="0">
+      <div class="eyebrow">Choice two</div>
+      <div class="headline">Use some money to buy <span class="accent">assets</span>.</div>
+      <div class="visual">
+        <div class="asset-card"><div class="asset-icon">🏠</div><div>Property that may earn rent</div></div>
+      </div>
+      <div class="bodycopy">Or learn about diversified investments that may grow over time.</div>
+    </section>
+
+    <section id="s5" class="scene" data-start="27" data-duration="6" data-track-index="0">
+      <div class="eyebrow">The key difference</div>
+      <div class="headline">Some assets can put money <span class="accent">to work</span>.</div>
+      <div class="visual"><div class="big-number">↗</div></div>
+      <div class="bodycopy">They may produce income or increase in value. But returns are never guaranteed.</div>
+    </section>
+
+    <section id="s6" class="scene" data-start="33" data-duration="7" data-track-index="0">
+      <div class="eyebrow">Remember this</div>
+      <div class="headline">Every investment has <span class="accent">risk</span>.</div>
+      <div class="bodycopy">Property can stay empty. Markets can fall. Learn first, compare costs, and never invest money you cannot afford to lose.</div>
+      <div class="pill">KNOW THE RISK BEFORE YOU INVEST</div>
+    </section>
+
+    <section id="s7" class="scene" data-start="40" data-duration="5" data-track-index="0">
+      <div class="eyebrow">Your next money move</div>
+      <div class="headline">Spend with purpose.<br><span class="accent">Build patiently.</span></div>
+      <div class="bodycopy">Follow for more simple lessons about money, business and wealth.</div>
+      <div class="pill">FOLLOW FOR MORE</div>
+    </section>
+
+    <div class="footer"><span>FINANCIAL EDUCATION</span><span>LEARN • THINK • BUILD</span></div>
+    <audio data-start="0" data-duration="45" data-track-index="10" src="assets/narration.wav"></audio>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const timings = [
+      ["#s1", 0, 6], ["#s2", 6, 7], ["#s3", 13, 7],
+      ["#s4", 20, 7], ["#s5", 27, 6], ["#s6", 33, 7], ["#s7", 40, 5]
+    ];
+    timings.forEach(([selector, start, duration]) => {
+      const el = document.querySelector(selector);
+      tl.set(el, { opacity: 0, y: 35 }, start);
+      tl.to(el, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, start);
+      tl.from(el.querySelectorAll(".eyebrow, .headline, .bodycopy, .visual, .pill"), {
+        opacity: 0, y: 22, duration: 0.45, stagger: 0.10, ease: "power2.out"
+      }, start + 0.10);
+      if (start + duration < 45) tl.to(el, { opacity: 0, duration: 0.3 }, start + duration - 0.3);
+    });
+    tl.set({}, {}, 45);
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>
